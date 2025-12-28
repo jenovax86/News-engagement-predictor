@@ -1,13 +1,12 @@
 import random
 import os
-from bs4 import BeautifulSoup
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-from constants import WEBDRIVER_TIMEOUT, NAVBAR_TAB_LIMIT_SIZE
+from constants import WEBDRIVER_TIMEOUT
 
 
 class Crawler:
@@ -76,7 +75,5 @@ class Crawler:
                 (By.XPATH, f"//{selector}[@{attribute} = '{atrribute_value}']")
             )
         )
-        news_articles = self.get_articles(driver)
-            
-
+        self.get_articles(driver)
         driver.quit()
